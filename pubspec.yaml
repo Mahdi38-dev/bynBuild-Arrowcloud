@@ -1,0 +1,18 @@
+name: arrowverse
+description: ARROWVERSE - لعبة ألغاز الأسهم
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.0
+  audioplayers: ^6.1.0
+
+flutter:
+  uses-material-design: true
