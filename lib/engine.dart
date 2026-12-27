@@ -260,15 +260,15 @@ Board _build(Spec s, Random r) {
 /// المراحل الخمسون: خمسة عوالم في كل منها عشر مراحل، والعاشرة زعيم.
 Spec levelSpec(int n) {
   final world = (n - 1) ~/ 10, l = (n - 1) % 10, boss = l == 9;
-  var w = world == 0 ? 4 + l ~/ 3 : 6 + world ~/ 2 + l ~/ 4;
+  var w = world == 0 ? 6 + l ~/ 2 : 8 + (world + 1) ~/ 2 + l ~/ 4;
   if (boss) w++;
-  w = min(w, 11);
+  w = min(w, 13);
   return Spec(
     seed: 7919 * n,
     w: w,
-    h: (w * 1.35).round(),
-    maxLen: 3 + min(3, (w - 4) ~/ 2),
-    density: min(.88, .56 + .025 * l + .04 * world),
+    h: (w * 1.45).round(),
+    maxLen: min(7, w ~/ 2 + 1),
+    density: min(.9, .64 + .02 * l + .04 * world),
     gold: world == 0 ? (l >= 5 ? 2 : 0) : (world >= 3 ? 3 : 0) + (boss ? 2 : 0),
     ice: [0, 2 + l ~/ 2, boss ? 3 : 0, 3 + l ~/ 3, 4 + l ~/ 3][world],
     bombs: [0, l >= 3 ? 1 : 0, boss ? 1 : 0, 2, 2][world],
@@ -278,13 +278,13 @@ Spec levelSpec(int n) {
 
 /// صعوبة متدرجة للأوضاع المتجددة (d من 0 فأعلى).
 Spec freeSpec(int d, int seed) {
-  final w = min(11, 5 + d ~/ 3);
+  final w = min(13, 7 + d ~/ 3);
   return Spec(
     seed: seed,
     w: w,
-    h: (w * 1.35).round(),
-    maxLen: 3 + min(3, d ~/ 5),
-    density: min(.88, .6 + d * .012),
+    h: (w * 1.45).round(),
+    maxLen: min(7, w ~/ 2 + 1),
+    density: min(.9, .68 + d * .01),
     gold: d >= 4 ? 2 + d ~/ 10 : 0,
     ice: d >= 6 ? 1 + d ~/ 5 : 0,
     bombs: d >= 9 ? 1 + d ~/ 18 : 0,
